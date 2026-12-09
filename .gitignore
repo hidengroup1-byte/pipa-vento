@@ -2,6 +2,8 @@
 dist/
 node_modules/
 .manus-logs/
+*.template-backup
+build/
 # --- injected at scaffold time (see gitignore.project in the template) ---
 /assets/**/*.png
 /assets/**/*.jpg
@@ -25,3 +27,9 @@ node_modules/
 !site/**
 
 # Template fonts (subset WOFF2) restore from assets.lock.json like other media.
+
+# Assets autorais do Pipa Vento.
+!/assets/pipavento/
+!/assets/pipavento/*.png
+!/assets/share/
+!/assets/share/*.png

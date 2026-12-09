@@ -1,0 +1,56 @@
+name: Exportar iOS sem assinatura
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  ios-unsigned:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Godot
+        run: brew install --cask godot
+
+      - name: Exportar projeto Xcode pelo Godot
+        run: |
+          mkdir -p build/ios
+          godot --headless --path . --export-release "iOS" build/ios/PipaVento.xcodeproj
+
+      - name: Compilar sem assinatura
+        run: |
+          XCODEPROJ=$(find build/ios -maxdepth 1 -name '*.xcodeproj' -print -quit)
+          test -n "$XCODEPROJ"
+          SCHEME=$(xcodebuild -project "$XCODEPROJ" -list -json | python3 -c 'import json,sys; data=json.load(sys.stdin); schemes=data.get("project",{}).get("schemes",[]); print(schemes[0] if schemes else "")')
+          test -n "$SCHEME"
+          echo "Projeto Xcode: $XCODEPROJ"
+          echo "Scheme: $SCHEME"
+          xcodebuild -project "$XCODEPROJ" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/derived \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Empacotar o .app em artefato de teste
+        run: |
+          APP_PATH=$(find build/derived/Build/Products -type d -path '*Release-iphoneos/*.app' -print -quit)
+          if [ -z "$APP_PATH" ]; then APP_PATH=$(find build/derived/Build/Products -type d -name '*.app' -print -quit); fi
+          test -n "$APP_PATH"
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          (cd build && zip -qry PipaVento-unsigned.ipa Payload)
+
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipavento-ios-unsigned
+          path: build/PipaVento-unsigned.ipa
+          if-no-files-found: error
