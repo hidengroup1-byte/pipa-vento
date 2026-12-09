@@ -6,9 +6,7 @@
       "inputs": [],
       "license": {},
       "origin": "unknown",
-      "referenceEvidence": [
-        "scripts/main.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:d4029220dc7705ba342f2af878a43517a6eb698936faf0497c6ce486b7d77e8a",
       "shipped": true,
@@ -16,10 +14,8 @@
       "source": {},
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/main.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/share/pipavento-icon.png": {
@@ -31,7 +27,6 @@
       "referenceEvidence": [
         "game-sharing.json",
         "project.godot",
-        "scripts/main.gd",
         "web/loading.html"
       ],
       "regions": [],
@@ -44,7 +39,6 @@
       "useEvidence": [
         "game-sharing.json",
         "project.godot",
-        "scripts/main.gd",
         "web/loading.html"
       ],
       "used": true,
@@ -382,9 +376,9 @@
         "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:a1baea660291296e58579ffb7bf7b3c00efd89274fda45bf7a851534caf1203a",
+    "pckSha256": "sha256:fdb79068f868a8fdb5b7d2f8ca4c926f41c2f2d2037b22997e4c9758d6422c83",
     "profile": "preview",
-    "sourceFingerprint": "sha256:c6ff3e9abc9291b8110e0898912e954d1108c9a2d0330e2d1721e0759645c255"
+    "sourceFingerprint": "sha256:82e86956905565f282c64c5f4bd125dcced33fd332d1bb3d2316f41505053c44"
   },
   "procedures": {},
   "summary": {
@@ -419,7 +413,7 @@
       "downloaded": 0,
       "retained": 17,
       "shipped": 17,
-      "used": 2
+      "used": 1
     },
     "origins": {
       "ai": {
@@ -455,7 +449,7 @@
       "unknown": {
         "retained": 2,
         "shipped": 2,
-        "used": 2
+        "used": 1
       }
     },
     "packs": {

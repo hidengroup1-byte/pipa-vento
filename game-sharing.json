@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "title": "Pipa Vento",
-  "description": "Combate aéreo 2D de pipas em uma arena vibrante: domine o vento, tensione linhas e corte seus rivais.",
+  "description": "Combate aéreo 3D de pipas no navegador: domine o vento, tensione linhas e corte seus rivais.",
   "defaultCaptions": {
-    "x": "Pipa Vento: domine a rajada, tensione a linha e corte o duelo.",
-    "facebook": "Pipa Vento é um combate aéreo 2D original com várias pipas, linhas animadas e partidas responsivas.",
-    "reddit": "Um duelo de pipas autoral com vento, tensão, cortes e suporte a retrato e paisagem.",
-    "discord": "Pipa Vento — escolha sua pipa, leia o vento e corte todas as linhas rivais."
+    "x": "Pipa Vento 3D: domine a rajada, tensione a linha e corte o duelo.",
+    "facebook": "Pipa Vento 3D é um combate aéreo original no navegador com seis pipas, linhas animadas e arena viva.",
+    "reddit": "Um duelo 3D autoral com vento, tensão, cortes e linhas Chileana, Indonésia e Cerol.",
+    "discord": "Pipa Vento 3D — leia o vento, aproxime a linha e corte todas as pipas rivais."
   },
   "assets": {
     "favicon": "assets/share/pipavento-icon.png"

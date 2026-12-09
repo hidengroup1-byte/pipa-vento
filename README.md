@@ -1,22 +1,21 @@
-# Pipa Vento
+# Pipa Vento 3D
 
-Pipa Vento é um jogo 2D original de combate aéreo. A partida combina controle por arrasto, vento variável, linhas animadas, tensão progressiva e três adversários com movimento orbital. A referência visual foi usada apenas como inspiração de gênero; personagens, interface, arte e lógica foram produzidos para este projeto.
+Pipa Vento 3D é um combate aéreo de pipas para navegador, construído em Godot 4. A arena usa câmera 3D, água, ilhas, vento visível, seis pipas, linhas múltiplas e estilos de linha Chileana, Indonésia e Cerol.
 
-## Como jogar
+## Jogar
 
-Escolha Aurora, Raio ou Maré e toque em **Levantar voo**. Arraste a pipa para aproximar sua linha das pipas rivais. Quando uma linha rival fica tensionada por tempo suficiente, ela é cortada. Evite manter contato excessivo: a tensão da sua própria linha também cresce.
+Abra o preview Web e clique em **Entrar na arena**. Pilote com WASD, setas ou arraste o mouse/toque sobre a arena. Aproxime a pipa das linhas rivais e use **Espaço** ou **Cortar linha**. O corte depende da distância e da leitura da rajada.
 
-O jogo aceita toque, mouse, WASD e setas. Use **P**, **Esc** ou o botão no HUD para pausar. A interface se adapta a retrato e paisagem e usa a área disponível sem depender de uma resolução fixa.
+## O que existe na arena
 
-## Estrutura
+- seis pipas 3D coloridas, com movimento orbital dos rivais;
+- linhas de sustentação individuais e linha de confronto;
+- tensão, chance de corte, combo e pontuação;
+- anéis de vento, água animada, ilhas e balizas;
+- controle por teclado, mouse e toque;
+- pausa com P ou Esc e reinício com R.
 
-- `scripts/main.gd`: simulação, IA, desenho procedural, HUD, efeitos e estados da partida.
-- `scenes/main.tscn`: cena principal Godot.
-- `assets/pipavento/arena-sky.png`: fundo original da arena.
-- `assets/share/pipavento-icon.png`: ícone e favicon originais.
-- `web/loading.html`: tela de carregamento Web em português brasileiro.
-
-## Executar e validar
+## Desenvolvimento
 
 ```bash
 npm run check
@@ -24,18 +23,4 @@ npm run preview:build
 npm run preview:status
 ```
 
-Para rodar localmente com Godot:
-
-```bash
-godot --path . --editor
-# ou
-godot --path . --debug
-```
-
-## Exportação
-
-O preset Web está em `export_presets.cfg` e aponta para `web/loading.html`. O projeto também pode ser aberto no Godot para exportação nativa. O Sandbox Linux não possui Xcode nem assinatura Apple, então um `.ipa` instalável não é gerado aqui. O workflow opcional em `.github/workflows/ios-unsigned.yml` prepara um artefato de exportação em runner macOS; ele não transforma um pacote não assinado em aplicativo instalável em um iPhone.
-
-## Licença e originalidade
-
-Os assets de Pipa Vento foram criados para este projeto. O jogo não copia código, arte, nomes ou interface do site usado como inspiração.
+O jogo foi feito para navegador WebGL e usa desenho 3D procedural autoral. O preview hospedado pelo Webdev é o destino de teste.
